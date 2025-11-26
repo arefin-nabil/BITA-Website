@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BITA - Bangladesh ICT Training Academy</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --primary: #2563eb;
+        --secondary: #7c3aed;
+        --accent: #06b6d4;
+        --dark: #0f172a;
+        --light: #f8fafc;
+        --gray: #64748b;
+        --gradient: linear-gradient(135deg, #2563eb, #7c3aed);
+      }
+      body {
+        font-family: "Hind Siliguri", "Inter", sans-serif;
+        line-height: 1.6;
+        color: var(--dark);
+        background: var(--light);
+      }
+
+      header {
+        background: var(--gradient);
+        color: white;
+        padding: 0.5rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3);
+      }
+      nav {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        min-height: 70px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      .logo-icon {
+        width: 50px;
+        height: 50px;
+        background: white;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--primary);
+      }
+      .logo-text {
+        font-size: 1.4rem;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+      .logo-text span {
+        font-size: 0.7rem;
+        font-weight: 400;
+        opacity: 0.9;
+        display: block;
+      }
+      .nav-links {
+        display: flex;
+        gap: 1.5rem;
+        list-style: none;
+        align-items: center;
+      }
+      .nav-links a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+      }
+      .nav-links a:hover {
+        background: rgba(255, 255, 255, 0.15);
+      }
+      .nav-links .cta-btn {
+        background: white;
+        color: var(--primary);
+        padding: 0.75rem 1.5rem;
+        border-radius: 25px;
+        font-weight: 600;
+      }
+      .nav-links .cta-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+      }
+      .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+
+      .hero {
+        background: var(--gradient);
+        color: white;
+        padding: 6rem 2rem 8rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="white" opacity="0.1"/><circle cx="80" cy="40" r="3" fill="white" opacity="0.1"/><circle cx="40" cy="80" r="2" fill="white" opacity="0.1"/><circle cx="90" cy="90" r="2" fill="white" opacity="0.1"/></svg>');
+      }
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .hero-badge {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 0.5rem 1.5rem;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        margin-bottom: 1.5rem;
+        backdrop-filter: blur(10px);
+      }
+      .hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1.5rem;
+        line-height: 1.3;
+      }
+      .hero p {
+        font-size: 1.25rem;
+        max-width: 700px;
+        margin: 0 auto 2.5rem;
+        opacity: 0.95;
+      }
+      .hero-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .btn {
+        padding: 1rem 2.5rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .btn-primary {
+        background: white;
+        color: var(--primary);
+      }
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+      .btn-secondary {
+        background: transparent;
+        border: 2px solid white;
+        color: white;
+      }
+      .btn-secondary:hover {
+        background: white;
+        color: var(--primary);
+      }
+
+      .stats-bar {
+        background: white;
+        margin: -3rem auto 0;
+        max-width: 900px;
+        border-radius: 20px;
+        padding: 2rem;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+        position: relative;
+        z-index: 10;
+      }
+      .stat-item {
+        text-align: center;
+      }
+      .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--primary);
+      }
+      .stat-label {
+        color: var(--gray);
+        font-size: 0.95rem;
+      }
+
+      section {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 5rem 2rem;
+      }
+      .section-title {
+        font-size: 2.5rem;
+        text-align: center;
+        margin-bottom: 1rem;
+        color: var(--dark);
+      }
+      .section-subtitle {
+        text-align: center;
+        color: var(--gray);
+        max-width: 600px;
+        margin: 0 auto 3rem;
+        font-size: 1.1rem;
+      }
+
+      .courses-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 2rem;
+      }
+      .course-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border: 1px solid #e2e8f0;
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+      }
+      .course-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--gradient);
+        transition: height 0.4s;
+      }
+      .course-card::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: var(--gradient);
+        opacity: 0;
+        transition: opacity 0.4s;
+        z-index: 0;
+      }
+      .course-card:hover {
+        transform: translateY(-12px) scale(1.02);
+        box-shadow: 0 25px 50px rgba(37, 99, 235, 0.25);
+        border-color: transparent;
+      }
+      .course-card:hover::before {
+        height: 100%;
+        opacity: 0;
+      }
+      .course-card:hover::after {
+        opacity: 1;
+      }
+      .course-card > * {
+        position: relative;
+        z-index: 1;
+        transition: all 0.4s;
+      }
+      .course-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #dbeafe, #ede9fe);
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        margin-bottom: 1.5rem;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+      .course-card:hover .course-icon {
+        background: rgba(255, 255, 255, 0.2);
+        transform: scale(1.15) rotate(-5deg);
+      }
+      .course-card h3 {
+        color: var(--dark);
+        font-size: 1.4rem;
+        margin-bottom: 1rem;
+        transition: color 0.4s;
+      }
+      .course-card:hover h3 {
+        color: white;
+      }
+      .course-card ul {
+        list-style: none;
+      }
+      .course-card li {
+        padding: 0.6rem 0;
+        color: var(--gray);
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        border-bottom: 1px solid #f1f5f9;
+        transition: all 0.4s;
+      }
+      .course-card:hover li {
+        color: rgba(255, 255, 255, 0.9);
+        border-bottom-color: rgba(255, 255, 255, 0.15);
+      }
+      .course-card li:last-child {
+        border-bottom: none;
+      }
+      .course-card li::before {
+        content: "✓";
+        color: var(--primary);
+        font-weight: bold;
+        transition: color 0.4s;
+      }
+      .course-card:hover li::before {
+        color: #4ade80;
+      }
+      .course-duration {
+        display: inline-block;
+        background: #dbeafe;
+        color: var(--primary);
+        padding: 0.3rem 1rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        margin-top: 1rem;
+        transition: all 0.4s;
+      }
+      .course-card:hover .course-duration {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+      }
+
+      .features-section {
+        background: linear-gradient(180deg, #f8fafc, #fff);
+      }
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+      }
+      .feature-card {
+        text-align: center;
+        padding: 2rem;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+      }
+      .feature-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: var(--gradient);
+        opacity: 0;
+        transition: opacity 0.4s;
+        z-index: 0;
+      }
+      .feature-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 20px 40px rgba(37, 99, 235, 0.25);
+      }
+      .feature-card:hover::before {
+        opacity: 1;
+      }
+      .feature-card > * {
+        position: relative;
+        z-index: 1;
+        transition: all 0.4s;
+      }
+      .feature-card:hover .feature-icon {
+        transform: scale(1.2) rotate(5deg);
+      }
+      .feature-card:hover h4 {
+        color: white;
+      }
+      .feature-card:hover p {
+        color: rgba(255, 255, 255, 0.9);
+      }
+      .feature-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        display: inline-block;
+        transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+      .feature-card h4 {
+        color: var(--dark);
+        margin-bottom: 0.5rem;
+        font-size: 1.2rem;
+      }
+      .feature-card p {
+        color: var(--gray);
+        font-size: 0.95rem;
+      }
+
+      .about-section {
+        background: white;
+      }
+      .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+      }
+      .about-image {
+        position: relative;
+      }
+      .about-image-main {
+        width: 100%;
+        border-radius: 20px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+      }
+      .about-badge {
+        position: absolute;
+        bottom: -20px;
+        right: -20px;
+        background: var(--gradient);
+        color: white;
+        padding: 1.5rem;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3);
+      }
+      .about-badge .number {
+        font-size: 2rem;
+        font-weight: 700;
+      }
+      .about-badge .text {
+        font-size: 0.9rem;
+      }
+      .about-text h2 {
+        font-size: 2.2rem;
+        margin-bottom: 1.5rem;
+        color: var(--dark);
+      }
+      .about-text p {
+        color: var(--gray);
+        margin-bottom: 1rem;
+        line-height: 1.8;
+      }
+      .about-list {
+        margin: 1.5rem 0;
+      }
+      .about-list li {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.75rem 0;
+        color: var(--dark);
+      }
+      .about-list li::before {
+        content: "🎯";
+      }
+
+      .instructors-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+      }
+      .instructor-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s;
+      }
+      .instructor-card:hover {
+        transform: translateY(-8px);
+      }
+      .instructor-img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+        background: linear-gradient(135deg, #dbeafe, #ede9fe);
+      }
+      .instructor-info {
+        padding: 1.5rem;
+        text-align: center;
+      }
+      .instructor-info h4 {
+        color: var(--dark);
+        font-size: 1.3rem;
+        margin-bottom: 0.3rem;
+      }
+      .instructor-info .role {
+        color: var(--primary);
+        font-size: 0.95rem;
+        margin-bottom: 0.5rem;
+      }
+      .instructor-info p {
+        color: var(--gray);
+        font-size: 0.9rem;
+      }
+      .instructor-links {
+        display: flex;
+        justify-content: center;
+        gap: 0.75rem;
+        margin-top: 1rem;
+      }
+      .instructor-links a {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #f1f5f9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        font-size: 1.1rem;
+        transition: all 0.3s;
+      }
+      .instructor-links a:hover {
+        background: var(--gradient);
+        color: white;
+        transform: translateY(-3px);
+      }
+      .instructor-links a.portfolio {
+        background: var(--primary);
+        color: white;
+      }
+      .instructor-links a.github {
+        background: #333;
+        color: white;
+      }
+      .instructor-links a.behance {
+        background: #1769ff;
+        color: white;
+      }
+
+      /* Modal Styles */
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(5px);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 2000;
+        padding: 1rem;
+      }
+      .modal-overlay.active {
+        display: flex;
+      }
+      .modal {
+        background: white;
+        border-radius: 20px;
+        max-width: 500px;
+        width: 100%;
+        max-height: 90vh;
+        overflow-y: auto;
+        position: relative;
+        animation: modalIn 0.3s ease;
+      }
+      @keyframes modalIn {
+        from {
+          opacity: 0;
+          transform: scale(0.9) translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+      .modal-header {
+        background: var(--gradient);
+        color: white;
+        padding: 1.5rem 2rem;
+        border-radius: 20px 20px 0 0;
+      }
+      .modal-header h3 {
+        font-size: 1.5rem;
+        margin-bottom: 0.3rem;
+      }
+      .modal-header p {
+        opacity: 0.9;
+        font-size: 0.95rem;
+      }
+      .modal-close {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        color: white;
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 1.2rem;
+        transition: all 0.3s;
+      }
+      .modal-close:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: rotate(90deg);
+      }
+      .modal-body {
+        padding: 2rem;
+      }
+      .form-group {
+        margin-bottom: 1.25rem;
+      }
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: var(--dark);
+      }
+      .form-group input,
+      .form-group select {
+        width: 100%;
+        padding: 0.875rem 1rem;
+        border: 2px solid #e2e8f0;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-family: inherit;
+        transition: all 0.3s;
+      }
+      .form-group input:focus,
+      .form-group select:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+      }
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      .submit-btn {
+        width: 100%;
+        padding: 1rem;
+        background: var(--gradient);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-family: inherit;
+      }
+      .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+      }
+      .submit-btn:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+        transform: none;
+      }
+      .form-note {
+        text-align: center;
+        margin-top: 1rem;
+        color: var(--gray);
+        font-size: 0.85rem;
+      }
+      .success-message {
+        text-align: center;
+        padding: 2rem;
+      }
+      .success-icon {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+      }
+      .success-message h4 {
+        color: var(--primary);
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+      }
+      .success-message p {
+        color: var(--gray);
+      }
+
+      .testimonials-section {
+        background: linear-gradient(180deg, #f8fafc, #fff);
+      }
+      .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 2rem;
+      }
+      .testimonial-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        position: relative;
+      }
+      .testimonial-card::before {
+        content: '"';
+        font-size: 5rem;
+        color: var(--primary);
+        opacity: 0.1;
+        position: absolute;
+        top: 10px;
+        left: 20px;
+        font-family: serif;
+      }
+      .testimonial-text {
+        color: var(--gray);
+        font-style: italic;
+        margin-bottom: 1.5rem;
+        line-height: 1.8;
+        position: relative;
+        z-index: 1;
+      }
+      .testimonial-author {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+      .testimonial-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: var(--gradient);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 600;
+      }
+      .testimonial-info h5 {
+        color: var(--dark);
+        margin-bottom: 0.2rem;
+      }
+      .testimonial-info span {
+        color: var(--gray);
+        font-size: 0.85rem;
+      }
+
+      .faq-container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .faq-item {
+        background: white;
+        margin-bottom: 1rem;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+      .faq-question {
+        padding: 1.5rem;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 600;
+        color: var(--dark);
+        transition: all 0.3s;
+      }
+      .faq-question:hover {
+        background: #f8fafc;
+        color: var(--primary);
+      }
+      .faq-answer {
+        padding: 0 1.5rem;
+        max-height: 0;
+        overflow: hidden;
+        transition: all 0.3s;
+        color: var(--gray);
+      }
+      .faq-item.active .faq-answer {
+        padding: 0 1.5rem 1.5rem;
+        max-height: 500px;
+      }
+      .faq-item.active .faq-question {
+        color: var(--primary);
+      }
+
+      .contact-section {
+        background: var(--dark);
+        color: white;
+        margin-top: 4rem;
+      }
+      .contact-section .section-title {
+        color: white;
+      }
+      .contact-section .section-subtitle {
+        color: rgba(255, 255, 255, 0.7);
+      }
+      .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+      }
+      .contact-card {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 2rem;
+        border-radius: 20px;
+        text-align: center;
+        transition: all 0.3s;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .contact-card:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-5px);
+      }
+      .contact-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+      .contact-card h4 {
+        margin-bottom: 0.5rem;
+      }
+      .contact-card a {
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 1.1rem;
+      }
+      .contact-card p {
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      footer {
+        background: #070b14;
+        color: white;
+        text-align: center;
+        padding: 2rem;
+      }
+      footer p {
+        opacity: 0.7;
+      }
+
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          right: 0;
+          background: var(--primary);
+          flex-direction: column;
+          padding: 1rem;
+        }
+        .nav-links.active {
+          display: flex;
+        }
+        .mobile-menu-btn {
+          display: block;
+        }
+        .hero h1 {
+          font-size: 1.8rem;
+        }
+        .hero p {
+          font-size: 1rem;
+        }
+        .hero {
+          padding: 4rem 1rem 6rem;
+        }
+        .hero-badge {
+          font-size: 0.8rem;
+          padding: 0.4rem 1rem;
+        }
+        .hero-buttons {
+          flex-direction: column;
+          align-items: center;
+        }
+        .btn {
+          padding: 0.875rem 2rem;
+          font-size: 0.95rem;
+          width: 100%;
+          max-width: 280px;
+          text-align: center;
+        }
+        .stats-bar {
+          grid-template-columns: repeat(2, 1fr);
+          margin: -2rem 1rem 0;
+          padding: 1.5rem;
+          gap: 1.5rem;
+        }
+        .stat-number {
+          font-size: 1.6rem;
+        }
+        .stat-label {
+          font-size: 0.8rem;
+        }
+        section {
+          padding: 3rem 1rem;
+        }
+        .section-title {
+          font-size: 1.75rem;
+        }
+        .section-subtitle {
+          font-size: 0.95rem;
+        }
+        .courses-grid {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+        .course-card {
+          padding: 1.5rem;
+        }
+        .features-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 1rem;
+        }
+        .feature-card {
+          padding: 1.25rem;
+        }
+        .feature-icon {
+          font-size: 2rem;
+        }
+        .feature-card h4 {
+          font-size: 1rem;
+        }
+        .feature-card p {
+          font-size: 0.85rem;
+        }
+        .about-content {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+        .about-badge {
+          position: static;
+          margin-top: 1rem;
+          display: inline-block;
+        }
+        .about-text h2 {
+          font-size: 1.6rem;
+        }
+        .instructors-grid {
+          grid-template-columns: 1fr;
+        }
+        .testimonials-grid {
+          grid-template-columns: 1fr;
+        }
+        .contact-grid {
+          grid-template-columns: 1fr;
+          gap: 1rem;
+        }
+        .contact-card {
+          padding: 1.5rem;
+        }
+        .modal {
+          margin: 1rem;
+          max-height: 95vh;
+        }
+        .modal-header {
+          padding: 1.25rem 1.5rem;
+        }
+        .modal-header h3 {
+          font-size: 1.25rem;
+        }
+        .modal-body {
+          padding: 1.5rem;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+        .form-group input,
+        .form-group select {
+          padding: 0.75rem;
+        }
+      }
+      @media (max-width: 480px) {
+        .logo-text {
+          font-size: 1.1rem;
+        }
+        .logo-text span {
+          font-size: 0.6rem;
+        }
+        .logo-icon {
+          width: 40px;
+          height: 40px;
+          font-size: 1.1rem;
+        }
+        .hero h1 {
+          font-size: 1.5rem;
+        }
+        .hero p {
+          font-size: 0.9rem;
+        }
+        .stats-bar {
+          grid-template-columns: 1fr 1fr;
+          padding: 1rem;
+          gap: 1rem;
+        }
+        .stat-number {
+          font-size: 1.4rem;
+        }
+        .stat-label {
+          font-size: 0.7rem;
+        }
+        .section-title {
+          font-size: 1.5rem;
+        }
+        .features-grid {
+          grid-template-columns: 1fr;
+        }
+        .feature-card {
+          padding: 1.5rem;
+        }
+        .course-icon {
+          width: 50px;
+          height: 50px;
+          font-size: 1.5rem;
+        }
+        .course-card h3 {
+          font-size: 1.2rem;
+        }
+        .instructor-img {
+          height: 200px;
+        }
+        .faq-question {
+          padding: 1rem;
+          font-size: 0.95rem;
+        }
+        .faq-answer {
+          font-size: 0.9rem;
+        }
+        footer {
+          padding: 1.5rem 1rem;
+        }
+        footer p {
+          font-size: 0.85rem;
+        }
+      }
+      @media (min-width: 769px) and (max-width: 1024px) {
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+        .stats-bar {
+          max-width: 700px;
+        }
+        .courses-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .features-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .instructors-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .testimonials-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .about-content {
+          gap: 2rem;
+        }
+      }
+      @media (min-width: 1025px) and (max-width: 1200px) {
+        nav {
+          padding: 0 1.5rem;
+        }
+        section {
+          padding: 4rem 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="logo">
+          <div class="logo-icon">
+            <img
+              src="https://files.binarybardbd.com/arefin/0000000.png"
+              alt="BITA Logo"
+              style="height: 50px"
+            />
+          </div>
+
+          <div class="logo-text">
+            BITA<span>Bangladesh ICT Training Academy</span>
+          </div>
+        </div>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#courses">কোর্স সমূহ</a></li>
+          <li><a href="#about">আমাদের সম্পর্কে</a></li>
+          <li><a href="#instructors">প্রশিক্ষক</a></li>
+          <li><a href="#testimonials">রিভিউ</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact" class="cta-btn">ভর্তি হোন</a></li>
+        </ul>
+        <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">
+          🎓 বাংলাদেশের বিশ্বস্ত আইসিটি প্রশিক্ষণ কেন্দ্র
+        </div>
+        <h1>আইসিটি দক্ষতা অর্জন করুন, ক্যারিয়ার গড়ুন</h1>
+        <p>
+          স্কুল-কলেজের শিক্ষার্থী থেকে শুরু করে পেশাজীবী—সকলের জন্য আধুনিক ও
+          বাস্তবমুখী কম্পিউটার ও আইসিটি প্রশিক্ষণ
+        </p>
+        <div class="hero-buttons">
+          <a href="#contact" class="btn btn-primary">📞 যোগাযোগ করুন</a>
+          <a href="#courses" class="btn btn-secondary">📚 কোর্স দেখুন</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-number">৫০০+</div>
+        <div class="stat-label">সফল শিক্ষার্থী</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">১৫+</div>
+        <div class="stat-label">কোর্স সমূহ</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">১০+</div>
+        <div class="stat-label">অভিজ্ঞ প্রশিক্ষক</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">৯৫%</div>
+        <div class="stat-label">সফলতার হার</div>
+      </div>
+    </div>
+
+    <section id="courses">
+      <h2 class="section-title">আমাদের কোর্স সমূহ</h2>
+      <p class="section-subtitle">
+        আপনার প্রয়োজন ও লক্ষ্য অনুযায়ী সঠিক কোর্স বেছে নিন
+      </p>
+      <div class="courses-grid">
+        <div class="course-card">
+          <div class="course-icon">📚</div>
+          <h3>একাডেমিক আইসিটি</h3>
+          <ul>
+            <li>এসএসসি আইসিটি সম্পূর্ণ সিলেবাস</li>
+            <li>এইচএসসি আইসিটি সম্পূর্ণ সিলেবাস</li>
+            <li>বোর্ড পরীক্ষার বিশেষ প্রস্তুতি</li>
+            <li>প্রজেক্ট ও প্র্যাকটিক্যাল গাইড</li>
+          </ul>
+          <span class="course-duration">⏱ ৩-৬ মাস</span>
+        </div>
+        <div class="course-card">
+          <div class="course-icon">💻</div>
+          <h3>অফিস অ্যাপ্লিকেশন</h3>
+          <ul>
+            <li>Microsoft Word Professional</li>
+            <li>Microsoft Excel Advanced</li>
+            <li>Microsoft PowerPoint</li>
+            <li>Google Workspace</li>
+          </ul>
+          <span class="course-duration">⏱ ২-৩ মাস</span>
+        </div>
+        <div class="course-card">
+          <div class="course-icon">🎨</div>
+          <h3>গ্রাফিক ডিজাইন</h3>
+          <ul>
+            <li>Adobe Photoshop</li>
+            <li>Adobe Illustrator</li>
+            <li>Canva Professional</li>
+            <li>Logo & Branding Design</li>
+          </ul>
+          <span class="course-duration">⏱ ৩-৪ মাস</span>
+        </div>
+        <div class="course-card">
+          <div class="course-icon">🌐</div>
+          <h3>ওয়েব ডেভেলপমেন্ট</h3>
+          <ul>
+            <li>HTML, CSS, JavaScript</li>
+            <li>Responsive Web Design</li>
+            <li>WordPress Development</li>
+            <li>Portfolio Project</li>
+          </ul>
+          <span class="course-duration">⏱ ৪-৬ মাস</span>
+        </div>
+        <div class="course-card">
+          <div class="course-icon">📱</div>
+          <h3>ডিজিটাল মার্কেটিং</h3>
+          <ul>
+            <li>Social Media Marketing</li>
+            <li>Facebook & Instagram Ads</li>
+            <li>SEO Fundamentals</li>
+            <li>Content Marketing</li>
+          </ul>
+          <span class="course-duration">⏱ ২-৩ মাস</span>
+        </div>
+        <div class="course-card">
+          <div class="course-icon">🖥️</div>
+          <h3>বেসিক কম্পিউটার</h3>
+          <ul>
+            <li>কম্পিউটার পরিচিতি ও ব্যবহার</li>
+            <li>টাইপিং (বাংলা ও ইংরেজি)</li>
+            <li>ইন্টারনেট ও ইমেইল</li>
+            <li>ফাইল ম্যানেজমেন্ট</li>
+          </ul>
+          <span class="course-duration">⏱ ১-২ মাস</span>
+        </div>
+        <div class="course-card">
+          <div class="course-icon">🖥️</div>
+          <h3>বেসিক কম্পিউটার</h3>
+          <ul>
+            <li>কম্পিউটার পরিচিতি ও ব্যবহার</li>
+            <li>টাইপিং (বাংলা ও ইংরেজি)</li>
+            <li>ইন্টারনেট ও ইমেইল</li>
+            <li>ফাইল ম্যানেজমেন্ট</li>
+          </ul>
+          <span class="course-duration">⏱ ১-২ মাস</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="features-section">
+      <div style="max-width: 1200px; margin: 0 auto; padding: 5rem 2rem">
+        <h2 class="section-title">কেন BITA বেছে নেবেন?</h2>
+        <p class="section-subtitle">আমাদের বিশেষ সুবিধাসমূহ</p>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">👨‍🏫</div>
+            <h4>অভিজ্ঞ প্রশিক্ষক</h4>
+            <p>শিল্প-অভিজ্ঞ ও দক্ষ প্রশিক্ষক দ্বারা প্রশিক্ষণ</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🖥️</div>
+            <h4>হ্যান্ডস-অন ট্রেনিং</h4>
+            <p>প্র্যাকটিক্যাল ল্যাব সুবিধাসহ বাস্তব প্রশিক্ষণ</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📜</div>
+            <h4>সার্টিফিকেট</h4>
+            <p>কোর্স সমাপ্তিতে স্বীকৃত সার্টিফিকেট প্রদান</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">💼</div>
+            <h4>জব প্লেসমেন্ট</h4>
+            <p>ক্যারিয়ার গাইডেন্স ও চাকরির সহায়তা</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">⏰</div>
+            <h4>ফ্লেক্সিবল সময়</h4>
+            <p>সকাল, বিকাল ও সন্ধ্যা ব্যাচ</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">💰</div>
+            <h4>সাশ্রয়ী মূল্য</h4>
+            <p>মানসম্পন্ন শিক্ষা সাশ্রয়ী মূল্যে</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about-section">
+      <div style="max-width: 1200px; margin: 0 auto; padding: 5rem 2rem">
+        <div class="about-content">
+          <div class="about-image">
+            <div
+              class="about-image-main"
+              style="
+                height: 400px;
+                background-image: url('https://files.binarybardbd.com/arefin/image.jpg');
+                background-size: cover;
+                background-position: center;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            ></div>
+
+            <div class="about-badge">
+              <div class="number">১+</div>
+              <div class="text">বছরের অভিজ্ঞতা</div>
+            </div>
+          </div>
+
+          <div class="about-text">
+            <h2>BITA - Bangladesh ICT Training Academy</h2>
+            <p>
+              BITA হলো একটি আধুনিক ও বাস্তবমুখী আইসিটি প্রশিক্ষণ প্রতিষ্ঠান।
+              আমরা বিশ্বাস করি যে সঠিক প্রশিক্ষণ ও গাইডেন্সের মাধ্যমে প্রতিটি
+              শিক্ষার্থী তাদের স্বপ্ন পূরণ করতে পারে।
+            </p>
+            <p>
+              আমাদের মিশন হলো বাংলাদেশের তরুণদের ডিজিটাল দক্ষতায় সজ্জিত করে
+              জাতীয় ও আন্তর্জাতিক বাজারে প্রতিযোগী করে তোলা।
+            </p>
+            <ul class="about-list" style="list-style: none">
+              <li>আধুনিক কম্পিউটার ল্যাব সুবিধা</li>
+              <li>ছোট ব্যাচে মনোযোগী শিক্ষাদান</li>
+              <li>রিয়েল-ওয়ার্ল্ড প্রজেক্ট ভিত্তিক শিখন</li>
+              <li>লাইফটাইম সাপোর্ট ও কমিউনিটি</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="instructors">
+      <h2 class="section-title">আমাদের প্রশিক্ষকবৃন্দ</h2>
+      <p class="section-subtitle">
+        অভিজ্ঞ ও নিবেদিতপ্রাণ শিক্ষক দ্বারা পরিচালিত
+      </p>
+      <div class="instructors-grid">
+        <div class="instructor-card">
+          <img
+            src="https://files.binarybardbd.com/arefin/ytgvryuIMG_20240204_172108%20-%20Copy.jpg"
+            alt="Instructor"
+            class="instructor-img"
+          />
+          <div class="instructor-info">
+            <h4>আরেফিন নাবিল</h4>
+            <p class="role">প্রধান প্রশিক্ষক</p>
+            <p>একাডেমিক আইসিটি ও অফিস অ্যাপ্লিকেশন বিশেষজ্ঞ</p>
+            <div class="instructor-links">
+              <a
+                href="https://arefin.binarybardbd.com/"
+                target="_blank"
+                class="portfolio"
+                title="Portfolio"
+                >🌐</a
+              >
+              <a
+                href="https://github.com/arefin-nabil"
+                target="_blank"
+                class="github"
+                title="GitHub"
+                >⌨</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="instructor-card">
+          <img
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face"
+            alt="Instructor"
+            class="instructor-img"
+          />
+          <div class="instructor-info">
+            <h4>নূরুল আবেদিন নাফিস</h4>
+            <p class="role">সিনিয়র প্রশিক্ষক</p>
+            <p>গ্রাফিক ডিজাইন ও মাল্টিমিডিয়া বিশেষজ্ঞ</p>
+            <div class="instructor-links">
+              <a
+                href="https://nafis.binarybardbd.com/"
+                target="_blank"
+                class="portfolio"
+                title="Portfolio"
+                >🌐</a
+              >
+              <a
+                href="https://behance.net/fatimaakter"
+                target="_blank"
+                class="behance"
+                title="Behance"
+                >🎨</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="instructor-card">
+          <img
+            src="https://files.binarybardbd.com/arefin/960kb.jpg"
+            alt="Instructor"
+            class="instructor-img"
+          />
+          <div class="instructor-info">
+            <h4>ওবায়দুল্লাহ হাসান</h4>
+            <p class="role">সিনিয়র প্রশিক্ষক</p>
+            <p>ওয়েব ডেভেলপমেন্ট ও কম্পিউটার প্রোগ্রামিং বিশেষজ্ঞ</p>
+            <div class="instructor-links">
+              <a
+                href="https://ubaidullah-portfolio-client.vercel.app/"
+                target="_blank"
+                class="portfolio"
+                title="Portfolio"
+                >🌐</a
+              >
+              <a
+                href="https://github.com/Ubaidullah-Hasan"
+                target="_blank"
+                class="github"
+                title="GitHub"
+                >⌨</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials" class="testimonials-section">
+      <div style="max-width: 1200px; margin: 0 auto; padding: 5rem 2rem">
+        <h2 class="section-title">শিক্ষার্থীদের মতামত</h2>
+        <p class="section-subtitle">আমাদের সফল শিক্ষার্থীরা কী বলছেন</p>
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <p class="testimonial-text">
+              BITA থেকে গ্রাফিক ডিজাইন কোর্স করার পর আমি এখন ফ্রিল্যান্সিং করছি।
+              স্যাররা খুব সুন্দর করে বুঝিয়ে দেন এবং প্র্যাকটিক্যাল কাজে সাহায্য
+              করেন।
+            </p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">স</div>
+              <div class="testimonial-info">
+                <h5>সাকিব হোসেন</h5>
+                <span>গ্রাফিক ডিজাইন কোর্স</span>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <p class="testimonial-text">
+              এইচএসসি আইসিটিতে আমি অনেক দুর্বল ছিলাম। BITA-তে ভর্তি হওয়ার পর
+              আমার আইসিটি বিষয়ে A+ এসেছে। ধন্যবাদ BITA!
+            </p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">ম</div>
+              <div class="testimonial-info">
+                <h5>মারিয়া আক্তার</h5>
+                <span>এইচএসসি আইসিটি ব্যাচ</span>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <p class="testimonial-text">
+              অফিসের কাজের জন্য Excel শেখা দরকার ছিল। BITA থেকে শিখে এখন অফিসে
+              সবাই আমার কাছে সাহায্য চায়। অসাধারণ অভিজ্ঞতা!
+            </p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">র</div>
+              <div class="testimonial-info">
+                <h5>রাফি আহমেদ</h5>
+                <span>অফিস অ্যাপ্লিকেশন কোর্স</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2 class="section-title">সাধারণ জিজ্ঞাসা</h2>
+      <p class="section-subtitle">আপনার প্রশ্নের উত্তর খুঁজুন</p>
+      <div class="faq-container">
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>ভর্তির জন্য কী কী লাগবে?</span><span>+</span>
+          </div>
+          <div class="faq-answer">
+            <p>
+              ভর্তির জন্য শুধু জাতীয় পরিচয়পত্র/জন্ম সনদ এবং পাসপোর্ট সাইজ ছবি
+              লাগবে। একাডেমিক কোর্সের জন্য শিক্ষা প্রতিষ্ঠানের আইডি কার্ড
+              প্রয়োজন।
+            </p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>ক্লাসের সময়সূচী কেমন?</span><span>+</span>
+          </div>
+          <div class="faq-answer">
+            <p>
+              আমরা তিন শিফটে ক্লাস পরিচালনা করি - সকাল (৯-১২), বিকাল (৩-৬), এবং
+              সন্ধ্যা (৬-৯)। আপনার সুবিধামত সময় বেছে নিতে পারবেন।
+            </p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>কোর্স ফি কত এবং কিস্তিতে দেওয়া যায়?</span><span>+</span>
+          </div>
+          <div class="faq-answer">
+            <p>
+              কোর্স ফি কোর্সভেদে ভিন্ন। হ্যাঁ, কিস্তিতে ফি প্রদানের সুবিধা আছে।
+              বিস্তারিত জানতে যোগাযোগ করুন।
+            </p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>কম্পিউটার না থাকলেও কি ভর্তি হতে পারব?</span><span>+</span>
+          </div>
+          <div class="faq-answer">
+            <p>
+              অবশ্যই! আমাদের সম্পূর্ণ সজ্জিত কম্পিউটার ল্যাব আছে। ক্লাসে ও
+              প্র্যাকটিসের জন্য কম্পিউটার সরবরাহ করা হয়।
+            </p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>সার্টিফিকেট কি চাকরিতে কাজে লাগবে?</span><span>+</span>
+          </div>
+          <div class="faq-answer">
+            <p>
+              হ্যাঁ, আমাদের সার্টিফিকেট সরকারি ও বেসরকারি প্রতিষ্ঠানে
+              গ্রহণযোগ্য। এছাড়া আমরা জব প্লেসমেন্ট সাপোর্টও দিয়ে থাকি।
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+      <div style="max-width: 1200px; margin: 0 auto; padding: 5rem 2rem">
+        <h2 class="section-title">যোগাযোগ করুন</h2>
+        <p class="section-subtitle">
+          আজই ভর্তি হোন বা বিস্তারিত জানতে যোগাযোগ করুন
+        </p>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="contact-icon">📞</div>
+            <h4>ফোন</h4>
+            <a href="tel:01881196146">01881196146</a>
+            <p style="margin-top: 0.5rem">
+              <a href="tel:01645872206">01645872206</a>
+            </p>
+          </div>
+          <div class="contact-card">
+            <div class="contact-icon">💬</div>
+            <h4>WhatsApp</h4>
+            <a href="https://wa.me/8801881196146" target="_blank"
+              >মেসেজ পাঠান</a
+            >
+            <p style="margin-top: 0.5rem; font-size: 0.9rem">
+              ফোনে না পেলে WhatsApp এ মেসেজ দিন
+            </p>
+          </div>
+          <div class="contact-card">
+            <div class="contact-icon">📧</div>
+            <h4>ইমেইল</h4>
+            <a href="mailto:info@bita.edu.bd">info@bita.edu.bd</a>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem">
+              যেকোনো প্রশ্নের জন্য
+            </p>
+          </div>
+          <div class="contact-card">
+            <div class="contact-icon">📍</div>
+            <h4>ঠিকানা</h4>
+            <p>
+              বরমী আল-মাদীনা প্রি-ক্যাডেট স্কুল,<br />বরমী বেপারী বাসস্ট্যান্ড,
+              বরমী,<br />শ্রীপুর, গাজীপুর।
+            </p>
+          </div>
+        </div>
+        <div style="text-align: center; margin-top: 3rem">
+          <a
+            href="#"
+            onclick="openModal(event)"
+            class="btn btn-primary"
+            style="font-size: 1.1rem"
+            >🎓 এখনই ভর্তি হোন</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Admission Modal -->
+    <div class="modal-overlay" id="admissionModal">
+      <div class="modal">
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+        <div class="modal-header">
+          <h3>🎓 ভর্তি ফরম</h3>
+          <p>আপনার তথ্য দিন, আমরা শীঘ্রই যোগাযোগ করব</p>
+        </div>
+        <div class="modal-body" id="modalContent">
+          <form id="admissionForm" onsubmit="submitForm(event)">
+            <div class="form-group">
+              <label>সম্পূর্ণ নাম *</label>
+              <input
+                type="text"
+                name="fullName"
+                placeholder="আপনার নাম লিখুন"
+                required
+              />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>মোবাইল নম্বর *</label>
+                <input
+                  type="tel"
+                  name="phone"
+                  placeholder="01XXX-XXXXXX"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label>ইমেইল</label>
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="example@mail.com"
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>কোর্স নির্বাচন করুন *</label>
+              <select name="course" required>
+                <option value="">-- কোর্স বেছে নিন --</option>
+                <option value="academic-ict">একাডেমিক আইসিটি (SSC/HSC)</option>
+                <option value="office-application">অফিস অ্যাপ্লিকেশন</option>
+                <option value="graphic-design">গ্রাফিক ডিজাইন</option>
+                <option value="web-development">ওয়েব ডেভেলপমেন্ট</option>
+                <option value="digital-marketing">ডিজিটাল মার্কেটিং</option>
+                <option value="basic-computer">বেসিক কম্পিউটার</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>পছন্দের সময়</label>
+                <select name="preferredTime">
+                  <option value="">-- সময় বেছে নিন --</option>
+                  <option value="morning">সকাল (৯-১২)</option>
+                  <option value="afternoon">বিকাল (৩-৬)</option>
+                  <option value="evening">সন্ধ্যা (৬-৯)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>শিক্ষাগত যোগ্যতা</label>
+                <select name="education">
+                  <option value="">-- বেছে নিন --</option>
+                  <option value="below-ssc">এসএসসির নিচে</option>
+                  <option value="ssc">এসএসসি</option>
+                  <option value="hsc">এইচএসসি</option>
+                  <option value="graduate">স্নাতক</option>
+                  <option value="other">অন্যান্য</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>ঠিকানা</label>
+              <input type="text" name="address" placeholder="আপনার ঠিকানা" />
+            </div>
+            <button type="submit" class="submit-btn" id="submitBtn">
+              📩 আবেদন জমা দিন
+            </button>
+            <p class="form-note">🔒 আপনার তথ্য সম্পূর্ণ নিরাপদ থাকবে</p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>
+        &copy; ২০২৫ BITA - Bangladesh ICT Training Academy. সর্বস্বত্ব সংরক্ষিত।
+      </p>
+      <p style="margin-top: 0.5rem; font-size: 0.9rem">
+        প্রযুক্তি শিক্ষায় আপনার বিশ্বস্ত সঙ্গী 🚀
+      </p>
+    </footer>
+
+    <script>
+      function toggleMenu() {
+        document.getElementById("navLinks").classList.toggle("active");
+      }
+      function toggleFaq(el) {
+        const item = el.parentElement;
+        const wasActive = item.classList.contains("active");
+        document.querySelectorAll(".faq-item").forEach((i) => {
+          i.classList.remove("active");
+          i.querySelector(".faq-question span:last-child").textContent = "+";
+        });
+        if (!wasActive) {
+          item.classList.add("active");
+          el.querySelector("span:last-child").textContent = "−";
+        }
+      }
+
+      // Modal Functions
+      function openModal(e) {
+        e.preventDefault();
+        document.getElementById("admissionModal").classList.add("active");
+        document.body.style.overflow = "hidden";
+      }
+      function closeModal() {
+        document.getElementById("admissionModal").classList.remove("active");
+        document.body.style.overflow = "";
+        // Reset form after close
+        setTimeout(() => {
+          document.getElementById("modalContent").innerHTML =
+            document.getElementById("modalContent").innerHTML;
+        }, 300);
+      }
+      // Close modal on overlay click
+      document
+        .getElementById("admissionModal")
+        .addEventListener("click", function (e) {
+          if (e.target === this) closeModal();
+        });
+      // Close on Escape key
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeModal();
+      });
+
+      // Form Submission
+      async function submitForm(e) {
+        e.preventDefault();
+        const form = e.target;
+        const btn = document.getElementById("submitBtn");
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData.entries());
+
+        // Add timestamp
+        data.submittedAt = new Date().toISOString();
+
+        btn.disabled = true;
+        btn.textContent = "⏳ জমা হচ্ছে...";
+
+        try {
+          // Replace with your actual API endpoint
+          const response = await fetch(
+            "https://your-api-endpoint.com/admissions",
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(data),
+            }
+          );
+
+          // For demo, simulate success after 1.5s
+          await new Promise((resolve) => setTimeout(resolve, 1500));
+
+          // Show success message
+          document.getElementById("modalContent").innerHTML = `
+          <div class="success-message">
+            <div class="success-icon">✅</div>
+            <h4>আবেদন সফল হয়েছে!</h4>
+            <p>ধন্যবাদ, ${data.fullName}। আমরা শীঘ্রই আপনার সাথে যোগাযোগ করব।</p>
+            <button onclick="closeModal()" class="submit-btn" style="margin-top: 1.5rem;">বন্ধ করুন</button>
+          </div>
+        `;
+
+          // Log data for demo
+          console.log("Form submitted:", data);
+        } catch (error) {
+          console.error("Error:", error);
+          btn.disabled = false;
+          btn.textContent = "📩 আবার চেষ্টা করুন";
+          alert("কিছু সমস্যা হয়েছে। আবার চেষ্টা করুন।");
+        }
+      }
+
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener("click", function (e) {
+          if (this.getAttribute("href") === "#") return;
+          e.preventDefault();
+          const t = document.querySelector(this.getAttribute("href"));
+          if (t) {
+            t.scrollIntoView({ behavior: "smooth", block: "start" });
+            document.getElementById("navLinks").classList.remove("active");
+          }
+        });
+      });
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.style.opacity = "1";
+              e.target.style.transform = "translateY(0)";
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      document
+        .querySelectorAll(
+          ".course-card, .feature-card, .instructor-card, .testimonial-card"
+        )
+        .forEach((el) => {
+          el.style.opacity = "0";
+          el.style.transform = "translateY(20px)";
+          el.style.transition = "all 0.6s ease-out";
+          observer.observe(el);
+        });
+    </script>
+  </body>
+</html>
